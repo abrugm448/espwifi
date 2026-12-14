@@ -16,10 +16,9 @@ void MyWifi::connect()
         return;
     }
 
-    WiFi.begin(net.ssid, net.password);
+    WiFi.begin(net->ssid, net->password);
 
     Serial.print("Connecting to wifi");
-    WiFi.begin(ssid, password);
 
     Serial.print("MAC-adres: ");
     Serial.println(WiFi.macAddress());
@@ -30,6 +29,19 @@ void MyWifi::connect()
         Serial.print(WiFi.status());
         Serial.print(" ");
     }
+
+    long start = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - start < 15000)
+    {
+        delay(500);
+        Serial.print(".");
+    }
+    if (WiFi.status() != WL_CONNECTED)
+    {
+        Serial.println("Connection failed");
+        return;
+    }
+
     Serial.println();
     Serial.print("Connected to wifi, IP-adres: ");
     Serial.println(WiFi.localIP());
